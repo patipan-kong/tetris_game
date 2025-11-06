@@ -73,17 +73,7 @@ Tetris game play online built with Colyseus and HTML5
    ```
    http://localhost:3000
    ```
-4. **Change server url, If want to use your own server**
-   ```
-   from
-   // const currentHostname = location.hostname;
-   // const url = `ws://${currentHostname}:2567`;        
-   const url = `https://tetris-serv.onrender.com`;
-   to
-   const currentHostname = location.hostname;
-   const url = `ws://${currentHostname}:2567`;        
-   // const url = `https://tetris-serv.onrender.com`;
-   ```
+
 ## 🎮 How to Play
 
 ### Game Setup

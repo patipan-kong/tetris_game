@@ -7,9 +7,7 @@ class GameScene extends Phaser.Scene {
         const { width, height } = this.cameras.main;
 
         // Initialize Colyseus client
-        this.client = new Colyseus.Client('ws://localhost:2567');
-        // Uncomment below to use remote server
-        // this.client = new Colyseus.Client('https://tetris-serv.onrender.com');
+        this.client = new Colyseus.Client(window.serverUrl);
         
         this.room = null;
         this.myPlayerId = null;
