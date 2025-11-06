@@ -19,7 +19,8 @@
             window.serverUrl = `${protocol}//${host}:2567`;
         } else {
             // Production
-            window.serverUrl = `wss://tetris-serv.onrender.com`;
+            window.serverUrl = `https://tetris-game-k6kx.onrender.com`;
+            window.wsUrl = `wss://tetris-serv.onrender.com`;
         }
         
         console.log('Server URL:', window.serverUrl);
