@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Multiplayer Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <!-- Colyseus client for browser -->
+    <script src="https://cdn.jsdelivr.net/npm/colyseus.js@0.14.13/dist/colyseus.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+    <!-- Load scene files first -->
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/TutorialScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <!-- Then load main game config -->
+    <script src="js/main.js"></script>
+</body>
+</html>

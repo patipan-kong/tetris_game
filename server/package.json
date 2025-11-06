@@ -1,0 +1,23 @@
+{
+  "name": "tetris-game-server",
+  "version": "1.0.0",
+  "description": "Tetris multiplayer game server using Colyseus",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": ["colyseus", "tetris", "multiplayer", "game"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@colyseus/monitor": "^0.14.0",
+    "@colyseus/schema": "^1.0.0",
+    "colyseus": "^0.14.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
