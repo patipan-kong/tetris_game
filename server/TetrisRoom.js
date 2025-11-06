@@ -66,22 +66,47 @@ class TetrisRoom extends Room {
   onLeave(client, consented) {
     console.log(client.sessionId, "left!");
     
+    // Remove player from state
+    const player = this.state.players.get(client.sessionId);
+    this.state.players.delete(client.sessionId);
+    
+    // If game is in progress, handle player leaving
     if (this.state.gameStarted && !this.state.gameEnded) {
-      const player = this.state.players.get(client.sessionId);
       if (player) {
         player.isAlive = false;
-        this.checkGameEnd();
       }
+      this.checkGameEnd();
     }
     
-    this.state.players.delete(client.sessionId);
+    // If waiting and all players left, reset room
+    if (!this.state.gameStarted && this.state.players.size === 0) {
+      this.clearWaitingTimer();
+      this.state.waitingTime = gameData.lobbyWaitingTime;
+    }
+    
+    // If only AI player left during game, end the game
+    if (this.state.gameStarted && this.state.players.size === 1) {
+      const remainingPlayer = Array.from(this.state.players.values())[0];
+      if (remainingPlayer && remainingPlayer.isAI) {
+        this.endGame(null); // End with no winner
+      }
+    }
   }
 
   onDispose() {
     console.log("room", this.roomId, "disposing...");
+    
+    // Clear all intervals
     this.clearWaitingTimer();
     this.clearGameTimer();
     this.clearAITimer();
+    
+    // Clear all player data
+    if (this.state && this.state.players) {
+      this.state.players.clear();
+    }
+    
+    console.log("room", this.roomId, "disposed and cleaned up");
   }
 
   startWaitingTimer() {

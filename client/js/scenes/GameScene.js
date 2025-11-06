@@ -297,16 +297,16 @@ class GameScene extends Phaser.Scene {
     }
 
     update(time) {
-        if (!this.room || !this.room.state || !this.room.state.gameStarted || this.room.state.gameEnded) {
-            return;
-        }
-
-        // ESC to return to menu
+        // ESC to return to menu (works anytime)
         if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
             if (this.room) {
                 this.room.leave();
             }
             this.scene.start('MenuScene');
+            return;
+        }
+
+        if (!this.room || !this.room.state || !this.room.state.gameStarted || this.room.state.gameEnded) {
             return;
         }
 
@@ -370,9 +370,29 @@ class GameScene extends Phaser.Scene {
     }
 
     shutdown() {
+        // Clean up room connection
         if (this.room) {
             this.room.leave();
             this.room = null;
+        }
+        
+        // Clear graphics
+        if (this.player1Board && this.player1Board.graphics) {
+            this.player1Board.graphics.clear();
+        }
+        if (this.player2Board && this.player2Board.graphics) {
+            this.player2Board.graphics.clear();
+        }
+        if (this.player1Board && this.player1Board.nextPieceGraphics) {
+            this.player1Board.nextPieceGraphics.clear();
+        }
+        if (this.player2Board && this.player2Board.nextPieceGraphics) {
+            this.player2Board.nextPieceGraphics.clear();
+        }
+        
+        // Clear player data
+        if (this.players) {
+            this.players.clear();
         }
     }
 }
